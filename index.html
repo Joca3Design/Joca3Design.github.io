@@ -2615,6 +2615,46 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* ==========================================================================
+       13. LAPTOP / SMALL DESKTOP SCREENS — AUTO 80% SCALE
+       ========================================================================== */
+    @media (min-width: 961px) and (max-width: 1540px),
+           (min-width: 961px) and (max-height: 860px) {
+      html {
+        zoom: 0.8;
+      }
+      .container,
+      section.slide {
+        height: 100%;
+        width: 100%;
+      }
+      .brand-showcase-img {
+        max-height: calc(125dvh - var(--nav-height) - 64px);
+      }
+      .social-iframe-box {
+        height: 45vh;
+      }
+      .character-overlay {
+        bottom: 30vh;
+      }
+      .character-overlay img {
+        height: clamp(240px, 42vh, 440px);
+      }
+      .video-item {
+        height: min(72vh, 560px);
+      }
+    }
+
+    @media (min-width: 1024px) and (max-width: 1540px),
+           (min-width: 1024px) and (max-height: 860px) {
+      .social-split-stage:hover .social-iframe-box {
+        height: 68vh;
+      }
+      .social-split-stage:hover .character-overlay {
+        transform: translateY(-21vh) scale(1.04);
+      }
+    }
   </style>
 </head>
 
@@ -3792,14 +3832,20 @@
       });
 
       /* ---------- SLIDE 4 & GLOBAL: CUSTOM CURSOR + IFRAME BRIDGE ---------- */
+      function getRootZoom() {
+        const z = parseFloat(getComputedStyle(document.documentElement).zoom);
+        return Number.isFinite(z) && z > 0 ? z : 1;
+      }
+
       (function initCustomCursor() {
         const dot = document.querySelector('[data-cursor-dot]');
         const outline = document.querySelector('[data-cursor-outline]');
         const iframe = document.getElementById('igCardsIframe');
         if (!dot || !outline) return;
 
-        let mouseX = window.innerWidth / 2;
-        let mouseY = window.innerHeight / 2;
+        const initZoom = getRootZoom();
+        let mouseX = window.innerWidth / (2 * initZoom);
+        let mouseY = window.innerHeight / (2 * initZoom);
         let outlineX = mouseX;
         let outlineY = mouseY;
         const speed = 0.22;
@@ -3833,13 +3879,16 @@
 
         function moveCursor(clientX, clientY, fromIframe) {
           if (window.innerWidth < 1024) return;
+          const z = getRootZoom();
           if (fromIframe && iframe) {
             const rect = iframe.getBoundingClientRect();
-            mouseX = clientX + rect.left;
-            mouseY = clientY + rect.top;
+            const cw = (iframe.contentWindow && iframe.contentWindow.innerWidth) || iframe.offsetWidth || rect.width;
+            const frameScale = cw > 0 && rect.width > 0 ? rect.width / cw : z;
+            mouseX = (rect.left + clientX * frameScale) / z;
+            mouseY = (rect.top + clientY * frameScale) / z;
           } else {
-            mouseX = clientX;
-            mouseY = clientY;
+            mouseX = clientX / z;
+            mouseY = clientY / z;
           }
           document.body.classList.add('cursor-visible');
           dot.style.left = `${mouseX}px`;
@@ -3923,7 +3972,7 @@
 
         if (!slide3 || !viewport || !track || !primaryGroup) return;
 
-        let groupWidth = primaryGroup.getBoundingClientRect().width || primaryGroup.scrollWidth || 1;
+        let groupWidth = primaryGroup.offsetWidth || primaryGroup.scrollWidth || 1;
         let offset = 0;
         let isDragging = false;
         let isTouchSwiping = false;
@@ -3939,7 +3988,7 @@
         let lastFrameTime = performance.now();
 
         function measureGroup() {
-          const measured = primaryGroup.getBoundingClientRect().width || primaryGroup.scrollWidth;
+          const measured = primaryGroup.offsetWidth || primaryGroup.scrollWidth;
           if (measured > 1) {
             groupWidth = measured;
             offset = wrapMarqueeOffset(offset, groupWidth);
@@ -3949,7 +3998,7 @@
 
         function applyTransform() {
           if (groupWidth <= 1) {
-            const measured = primaryGroup.getBoundingClientRect().width || primaryGroup.scrollWidth;
+            const measured = primaryGroup.offsetWidth || primaryGroup.scrollWidth;
             if (measured > 1) groupWidth = measured;
           }
           offset = wrapMarqueeOffset(offset, groupWidth);
@@ -3998,7 +4047,7 @@
 
         window.addEventListener('pointermove', (e) => {
           if (!isDragging || e.pointerId !== activePointerId) return;
-          const dx = e.clientX - dragLastX;
+          const dx = (e.clientX - dragLastX) / getRootZoom();
           dragLastX = e.clientX;
           offset += dx;
           velocity = dx * 0.85;
