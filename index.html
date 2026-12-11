@@ -816,6 +816,10 @@
     /* ==========================================================================
        8. SLIDE 2 — ÍNDICE INTERACTIVO
        ========================================================================== */
+    section#slide2{
+      overflow-y: hidden;
+    }
+
     #slide2 .slide-glow {
       bottom: -140px;
       left: -100px;
@@ -940,6 +944,12 @@
       .index-layout {
         grid-template-columns: 1fr;
         gap: 14px;
+      }
+      .index-aside {
+        gap: 0;
+      }
+      .index-summary {
+        display: none;
       }
       .index-item {
         padding: 10px 6px;
@@ -1494,12 +1504,11 @@
        11. SLIDE 5 — REELS & MOTION GRAPHICS (Auto, Click/Hover, Mobile Swipe)
        ========================================================================== */
     #slide5 .slide-inner {
-      height: 100%;
+      height: 85%;
       max-width: 1320px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
     }
 
     .reels-topbar {
@@ -1562,65 +1571,74 @@
       position: relative;
       display: flex;
       align-items: center;
-      overflow: hidden;
+      justify-content: center;
+      overflow: visible;
+      perspective: 1400px;
+      perspective-origin: 50% 50%;
       touch-action: pan-y;
+      user-select: none;
     }
 
     .reels-track {
       position: relative;
-      display: flex;
-      align-items: center;
+      width: 100%;
       height: 100%;
-      width: max-content;
-      gap: clamp(14px, 2vw, 24px);
-      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+      transform-style: preserve-3d;
     }
 
     .video-item {
-      flex: 0 0 auto;
-      height: min(56vh, 122vw, 520px);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      height: min(56vh, 114vw, 500px);
       width: auto;
       aspect-ratio: 9 / 16;
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
-      position: relative;
       background: #0b0d12;
-      transform: translate3d(0, 14px, 0) scale(0.84);
-      filter: grayscale(85%) brightness(0.45) blur(0.6px);
-      opacity: 0.56;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      transform: translate3d(-50%, -50%, -360px) scale(0.58);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      filter: grayscale(85%) brightness(0.4);
+      opacity: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
       transition:
-        transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.52s ease,
+        transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.54s ease,
         opacity 0.52s ease,
         border-color 0.45s ease,
-        box-shadow 0.52s ease;
-      cursor: pointer;
+        box-shadow 0.54s ease;
+      cursor: grab;
+      will-change: transform, opacity;
+    }
+
+    .reels-track.is-dragging .video-item {
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: grabbing;
     }
 
     .video-item::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(115deg, transparent 25%, rgba(0, 153, 255, 0.24) 48%, rgba(255, 255, 255, 0.16) 52%, transparent 72%);
+      background: linear-gradient(115deg, transparent 25%, rgba(0, 153, 255, 0.28) 48%, rgba(255, 255, 255, 0.18) 52%, transparent 72%);
       transform: translateX(-130%);
       pointer-events: none;
       opacity: 0;
     }
 
     .video-item.active {
-      transform: translate3d(0, 0, 0) scale(1);
-      filter: grayscale(0%) brightness(1) blur(0px);
+      filter: grayscale(0%) brightness(1);
       opacity: 1;
-      border-color: rgba(0, 153, 255, 0.55);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65), 0 0 28px rgba(0, 153, 255, 0.18);
+      border-color: rgba(0, 153, 255, 0.85);
+      box-shadow: 0 26px 58px rgba(0, 0, 0, 0.75), 0 0 36px rgba(0, 153, 255, 0.28);
+      cursor: pointer;
     }
 
     .video-item.is-entering-next::after,
     .video-item.is-entering-prev::after {
-      animation: reelSheenSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: reelSheenSweep 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .video-item video {
@@ -1633,11 +1651,11 @@
     }
 
     .video-item.is-entering-next video {
-      animation: reelMediaSlideNext 0.64s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: reelMediaSlideNext 0.68s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .video-item.is-entering-prev video {
-      animation: reelMediaSlidePrev 0.64s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: reelMediaSlidePrev 0.68s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .video-scrim {
@@ -1761,7 +1779,7 @@
 
     @media (min-width: 1024px) {
       .video-item {
-        height: min(60vh, 540px);
+        height: min(63vh, 560px);
         width: auto;
         aspect-ratio: 9 / 16;
       }
@@ -2018,7 +2036,60 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .web-toolbar-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .web-zoom-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.02);
+      flex-shrink: 0;
+    }
+
+    .web-zoom-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .web-zoom-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+
+    .web-zoom-readout {
+      padding: 0 6px;
+      height: 24px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .web-zoom-readout:hover {
+      color: var(--accent);
     }
 
     .web-url-text {
@@ -2028,6 +2099,8 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
     }
 
     .web-mode-toggle {
@@ -2063,6 +2136,7 @@
     }
 
     .web-browser-frame {
+      --web-preview-zoom: 0.6;
       width: 100%;
       aspect-ratio: 16 / 10;
       max-height: 340px;
@@ -2124,6 +2198,7 @@
       flex: 1;
       min-height: 0;
       position: relative;
+      overflow: hidden;
       background: #0c1018;
       transition: opacity 0.25s ease, transform 0.35s var(--ease-out-expo);
     }
@@ -2164,11 +2239,17 @@
     }
 
     .web-preview-iframe {
-      width: 100%;
-      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: calc(100% / var(--web-preview-zoom, 0.6));
+      height: calc(100% / var(--web-preview-zoom, 0.6));
+      transform: scale(var(--web-preview-zoom, 0.6));
+      transform-origin: 0 0;
       border: 0;
       display: block;
       background: #ffffff;
+      transition: width 0.22s ease, height 0.22s ease, transform 0.22s ease;
     }
 
     .web-mobile-bar {
@@ -2535,7 +2616,7 @@
       }
       .contact-grid {
         grid-template-columns: 1fr;
-        gap: 14px;
+        gap: 50px;
       }
       .contact-info {
         gap: 8px;
@@ -2642,7 +2723,7 @@
         height: clamp(240px, 42vh, 440px);
       }
       .video-item {
-        height: min(72vh, 560px);
+        height: min(74vh, 580px);
       }
     }
 
@@ -2757,7 +2838,6 @@
       <div class="slide-inner">
         <div class="hero-grid">
           <div class="hero-copy">
-            <span class="section-kicker">01 · Portafolio Creativo</span>
             <h1 class="hero-title">
               <span class="line1">Hola, bienvenid<span class="accent-arroba">@</span> a mi</span>
               <span class="line2">PORTAFOLIO</span>
@@ -2824,7 +2904,7 @@
     <section id="slide2" class="slide" data-index="1" aria-label="Índice interactivo">
       <div class="slide-glow" data-parallax="22" aria-hidden="true"></div>
       <img
-        src="/Imagenes/HelloAnim/0006.webp"
+        src="/Imagenes/HelloAnim/0006.png"
         id="animImage"
         class="anim-sprite-layer"
         alt=""
@@ -2834,7 +2914,6 @@
       <div class="slide-inner">
         <div class="index-layout">
           <div class="index-aside">
-            <span class="section-kicker">02 · Mapa del sitio</span>
             <h2 class="section-title">Índice <span class="accent">Interactivo</span></h2>
             <p class="index-summary">
               Elige cualquier sección para navegar al instante. Cada diapositiva combina su propio lenguaje visual, ritmo e interacción.
@@ -2917,7 +2996,6 @@
           <!-- Izquierda: corta introducción -->
           <div class="about-intro">
             <div class="about-header">
-              <span class="section-kicker">03 · Perfil</span>
               <h2 class="section-title">Sobre <span class="accent">Mí</span></h2>
             </div>
             <p class="about-bio">
@@ -3173,7 +3251,6 @@
       <div class="slide-inner">
         <div class="branding-grid">
           <div class="branding-left">
-            <span class="section-kicker">04 · Branding &amp; Marcas</span>
             <h2 class="section-title">Identidad &amp; <span class="accent">Marcas</span></h2>
             <p class="branding-lead">
               Construcción de sistemas visuales coherentes: desde el concepto y logotipo hasta paletas, tipografía y aplicaciones impresas o digitales.
@@ -3263,7 +3340,6 @@
       <div class="slide-inner">
         <div class="reels-topbar">
           <div>
-            <span class="section-kicker">06 · Showreel Vertical</span>
             <h2 class="section-title">Reels &amp; <span class="accent">Motion</span></h2>
           </div>
 
@@ -3366,7 +3442,6 @@
       <div class="slide-inner">
         <div class="web-grid">
           <div class="web-left">
-            <span class="section-kicker">07 · Desarrollo Front-End</span>
             <h2 class="section-title">Mis Sitios <span class="accent">Web</span></h2>
             <div class="web-list" id="webList" role="tablist" aria-label="Proyectos web">
               <button type="button" class="web-item active" data-web-idx="0" role="tab" aria-selected="true">
@@ -3403,9 +3478,16 @@
           <div class="web-stage">
             <div class="web-stage-toolbar">
               <span class="web-url-text" id="webUrlLabel">https://example.com</span>
-              <div class="web-mode-toggle" role="group" aria-label="Cambiar vista del sitio">
-                <button type="button" class="web-mode-btn active" id="webModeDesktop">Desktop</button>
-                <button type="button" class="web-mode-btn" id="webModeMobile">Móvil</button>
+              <div class="web-toolbar-controls">
+                <div class="web-zoom-control" role="group" aria-label="Zoom de la vista previa">
+                  <button type="button" class="web-zoom-btn" id="webZoomOutBtn" aria-label="Reducir zoom de vista previa">−</button>
+                  <button type="button" class="web-zoom-readout tabular-nums" id="webZoomResetBtn" aria-label="Restablecer zoom al 60%" title="Restablecer al 60%">60%</button>
+                  <button type="button" class="web-zoom-btn" id="webZoomInBtn" aria-label="Aumentar zoom de vista previa">+</button>
+                </div>
+                <div class="web-mode-toggle" role="group" aria-label="Cambiar vista del sitio">
+                  <button type="button" class="web-mode-btn active" id="webModeDesktop">Desktop</button>
+                  <button type="button" class="web-mode-btn" id="webModeMobile">Móvil</button>
+                </div>
               </div>
             </div>
 
@@ -3463,7 +3545,6 @@
       <div class="slide-inner">
         <div class="contact-grid">
           <div class="contact-info">
-            <span class="section-kicker">08 · Contacto</span>
             <h2 class="section-title">¿Creamos algo <span class="accent">juntos</span>?</h2>
             <p class="contact-lead">
               Disponible para proyectos freelance, identidad visual, motion graphics y desarrollo front-end creativo. Escríbeme y conversemos sobre tu proyecto.
@@ -3564,6 +3645,22 @@
         if (groupWidth <= 0) return 0;
         const mod = ((offset % groupWidth) + groupWidth) % groupWidth;
         return mod === 0 ? 0 : mod - groupWidth;
+      }
+
+      function getCircularOffset(index, activeIndex, total) {
+        if (total <= 0) return 0;
+        const active = wrapIndex(activeIndex, total);
+        const current = wrapIndex(index, total);
+        let diff = current - active;
+        if (diff > total / 2) diff -= total;
+        if (diff <= -total / 2) diff += total;
+        return diff;
+      }
+
+      function clampPreviewZoom(zoom, min = 0.4, max = 1) {
+        if (!Number.isFinite(zoom)) return 0.6;
+        const clamped = Math.max(min, Math.min(max, zoom));
+        return Math.round(clamped * 100) / 100;
       }
 
       const toastEl = document.getElementById('toastBanner');
@@ -3799,7 +3896,7 @@
             timer = null;
             return;
           }
-          imgEl.src = `${IMAGE_PATH}${fmt(currentFrame)}.webp`;
+          imgEl.src = `${IMAGE_PATH}${fmt(currentFrame)}.png`;
         }
 
         const mo = new MutationObserver(() => {
@@ -4188,7 +4285,7 @@
         requestAnimationFrame(tick);
       })();
 
-      /* ---------- SLIDE 5: REELS CAROUSEL (Auto, Controls, Strict 9:16, Swipe, Motion) ---------- */
+      /* ---------- SLIDE 6: REELS CAROUSEL (3D Perspective Stack, Auto, Strict 9:16, Swipe Left/Right) ---------- */
       (function initReels() {
         const slide5 = document.getElementById('slide5');
         const carousel = document.getElementById('reelsCarousel');
@@ -4208,25 +4305,94 @@
         let autoPlay = true;
         let isMuted = true;
         let slideVisible = false;
-        let fallbackAutoTimer = null;
         let enterAnimTimer = null;
+        let suppressNextClick = false;
 
-        function centerActiveReel(instant) {
-          const activeItem = items[currentIndex];
-          if (!activeItem) return;
-          const containerWidth = carousel.clientWidth;
-          if (!containerWidth) return;
-          const itemCenter = activeItem.offsetLeft + activeItem.offsetWidth / 2;
-          const shiftX = Math.round(containerWidth / 2 - itemCenter);
+        function computePerspectiveProps(slot, mobile) {
+          const abs = Math.abs(slot);
+          const sign = slot === 0 ? 0 : (slot > 0 ? 1 : -1);
+          const step1X = mobile ? 22 : 60;
+          const step2X = mobile ? 38 : 110;
+          const z1 = mobile ? -110 : -135;
+          const z2 = mobile ? -220 : -270;
+          const z3 = mobile ? -320 : -390;
+          const ry1 = mobile ? 11 : 16;
+          const ry2 = mobile ? 18 : 25;
+
+          let tx = 0;
+          let tz = 0;
+          let ry = 0;
+          let scale = 1;
+          let opacity = 1;
+          let gray = 0;
+          let bright = 1;
+
+          if (abs <= 1) {
+            tx = slot * step1X;
+            tz = z1 * abs;
+            ry = -ry1 * slot;
+            scale = 1 - 0.14 * abs;
+            opacity = 1 - 0.38 * abs;
+            gray = 74 * abs;
+            bright = 1 - 0.55 * abs;
+          } else if (abs <= 2) {
+            const t = abs - 1;
+            tx = sign * (step1X + (step2X - step1X) * t);
+            tz = z1 + (z2 - z1) * t;
+            ry = -sign * (ry1 + (ry2 - ry1) * t);
+            scale = 0.86 - 0.12 * t;
+            opacity = 0.62 - 0.28 * t;
+            gray = 74 + 14 * t;
+            bright = 0.45 - 0.14 * t;
+          } else {
+            const t = Math.min(1, abs - 2);
+            tx = sign * step2X * (1 - t);
+            tz = z2 + (z3 - z2) * t;
+            ry = -sign * ry2 * (1 - t);
+            scale = 0.74 - 0.16 * t;
+            opacity = 0.34 * (1 - t);
+            gray = 88 + 8 * t;
+            bright = 0.31 - 0.11 * t;
+          }
+
+          return {
+            tx,
+            tz,
+            ry,
+            scale,
+            opacity,
+            gray,
+            bright,
+            zIndex: Math.max(1, Math.round(40 - abs * 10)),
+            visible: abs <= 2.35
+          };
+        }
+
+        function renderPerspective(dragProgress = 0, instant = false) {
+          const mobile = window.innerWidth <= 960;
+          if (instant) {
+            track.classList.add('is-dragging');
+          }
+
+          items.forEach((item, i) => {
+            const baseOffset = getCircularOffset(i, currentIndex, items.length);
+            const slot = baseOffset + dragProgress;
+            const p = computePerspectiveProps(slot, mobile);
+
+            item.style.zIndex = String(p.zIndex);
+            item.style.opacity = p.opacity.toFixed(3);
+            item.style.pointerEvents = p.visible ? 'auto' : 'none';
+            item.style.filter = Math.abs(slot) < 0.05
+              ? 'none'
+              : `grayscale(${p.gray.toFixed(0)}%) brightness(${p.bright.toFixed(2)})`;
+            item.style.transform =
+              `translate3d(calc(-50% + ${p.tx.toFixed(2)}%), -50%, ${p.tz.toFixed(1)}px) ` +
+              `rotateY(${p.ry.toFixed(2)}deg) scale(${p.scale.toFixed(4)})`;
+          });
 
           if (instant) {
-            const prevTransition = track.style.transition;
-            track.style.transition = 'none';
-            track.style.transform = `translate3d(${shiftX}px, 0, 0)`;
             void track.offsetWidth;
-            track.style.transition = prevTransition;
-          } else {
-            track.style.transform = `translate3d(${shiftX}px, 0, 0)`;
+            track.classList.remove('is-dragging');
           }
         }
 
@@ -4245,17 +4411,13 @@
           const prevIndex = currentIndex;
           const nextIndex = wrapIndex(targetIdx, items.length);
           const changed = prevIndex !== nextIndex;
-          const directionClass = targetIdx >= prevIndex || (prevIndex === items.length - 1 && nextIndex === 0)
+          const circularStep = getCircularOffset(nextIndex, prevIndex, items.length);
+          const directionClass = (circularStep > 0 || (circularStep === 0 && targetIdx >= prevIndex))
             ? 'is-entering-next'
             : 'is-entering-prev';
 
           currentIndex = nextIndex;
           updateCounterAndDots(changed && !instantCenter);
-
-          if (fallbackAutoTimer) {
-            clearTimeout(fallbackAutoTimer);
-            fallbackAutoTimer = null;
-          }
 
           if (enterAnimTimer) {
             clearTimeout(enterAnimTimer);
@@ -4291,7 +4453,7 @@
             }, 680);
           }
 
-          centerActiveReel(Boolean(instantCenter));
+          renderPerspective(0, Boolean(instantCenter));
         }
 
         /* Auto-advance when video ends */
@@ -4320,11 +4482,15 @@
         );
         reelsObserver.observe(slide5);
 
-        window.addEventListener('resize', () => centerActiveReel(true));
+        window.addEventListener('resize', () => renderPerspective(0, true));
 
-        /* Click selection */
+        /* Click selection (skipped if pointer/touch just swiped) */
         items.forEach((item, i) => {
           item.addEventListener('click', () => {
+            if (suppressNextClick) {
+              suppressNextClick = false;
+              return;
+            }
             setActiveReel(i);
           });
         });
@@ -4389,17 +4555,50 @@
           { passive: false }
         );
 
-        /* Mobile swipe support */
-        let touchStartX = 0;
-        let touchEndX = 0;
-        let swiping = false;
+        /* Interactive 3D swipe / drag (Touch + Mouse) */
+        let swipeActive = false;
+        let swipePointerId = null;
+        let swipeStartX = 0;
+        let swipeStartY = 0;
+        let swipeDx = 0;
+        let swipeAxisLocked = null;
+
+        function finishSwipe(cancelled) {
+          if (!swipeActive) return;
+          swipeActive = false;
+          swipePointerId = null;
+          track.classList.remove('is-dragging');
+
+          const moved = Math.abs(swipeDx);
+          const axis = swipeAxisLocked;
+          const dx = swipeDx;
+          swipeAxisLocked = null;
+          swipeDx = 0;
+
+          if (!cancelled && (axis === 'x' || moved >= 14)) {
+            if (moved >= 42) {
+              suppressNextClick = true;
+              setTimeout(() => { suppressNextClick = false; }, 120);
+              setActiveReel(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+              return;
+            }
+            if (moved >= 14) {
+              suppressNextClick = true;
+              setTimeout(() => { suppressNextClick = false; }, 120);
+            }
+          }
+          renderPerspective(0, false);
+        }
 
         carousel.addEventListener(
           'touchstart',
           (e) => {
-            touchStartX = e.touches[0].clientX;
-            touchEndX = touchStartX;
-            swiping = true;
+            if (e.touches.length === 0) return;
+            swipeActive = true;
+            swipeAxisLocked = null;
+            swipeStartX = e.touches[0].clientX;
+            swipeStartY = e.touches[0].clientY;
+            swipeDx = 0;
           },
           { passive: true }
         );
@@ -4407,23 +4606,66 @@
         carousel.addEventListener(
           'touchmove',
           (e) => {
-            if (!swiping) return;
-            touchEndX = e.touches[0].clientX;
+            if (!swipeActive || e.touches.length === 0) return;
+            const dx = e.touches[0].clientX - swipeStartX;
+            const dy = e.touches[0].clientY - swipeStartY;
+
+            if (!swipeAxisLocked && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+              swipeAxisLocked = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+              if (swipeAxisLocked === 'x') {
+                track.classList.add('is-dragging');
+              }
+            }
+
+            if (swipeAxisLocked === 'x') {
+              if (e.cancelable) e.preventDefault();
+              swipeDx = dx;
+              const dragRatio = Math.max(-0.75, Math.min(0.75, dx / 220));
+              renderPerspective(dragRatio, false);
+            }
           },
-          { passive: true }
+          { passive: false }
         );
 
-        carousel.addEventListener('touchend', () => {
-          if (!swiping) return;
-          swiping = false;
-          const diff = touchStartX - touchEndX;
-          if (Math.abs(diff) >= 45) {
-            setActiveReel(diff > 0 ? currentIndex + 1 : currentIndex - 1);
+        carousel.addEventListener('touchend', () => finishSwipe(false));
+        carousel.addEventListener('touchcancel', () => finishSwipe(true));
+
+        carousel.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'touch' || e.button !== 0) return;
+          swipeActive = true;
+          swipePointerId = e.pointerId;
+          swipeAxisLocked = null;
+          swipeStartX = e.clientX;
+          swipeStartY = e.clientY;
+          swipeDx = 0;
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (!swipeActive || e.pointerId !== swipePointerId) return;
+          const dx = (e.clientX - swipeStartX) / getRootZoom();
+          const dy = (e.clientY - swipeStartY) / getRootZoom();
+          if (!swipeAxisLocked && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+            swipeAxisLocked = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+            if (swipeAxisLocked === 'x') {
+              track.classList.add('is-dragging');
+            }
+          }
+          if (swipeAxisLocked === 'x') {
+            swipeDx = dx;
+            const dragRatio = Math.max(-0.75, Math.min(0.75, dx / 260));
+            renderPerspective(dragRatio, false);
           }
         });
 
-        updateCounterAndDots();
-        requestAnimationFrame(() => centerActiveReel(true));
+        window.addEventListener('pointerup', (e) => {
+          if (swipeActive && e.pointerId === swipePointerId) finishSwipe(false);
+        });
+        window.addEventListener('pointercancel', (e) => {
+          if (swipeActive && e.pointerId === swipePointerId) finishSwipe(true);
+        });
+
+        updateCounterAndDots(false);
+        renderPerspective(0, true);
       })();
 
       /* ---------- SLIDE 4 (NUEVO): BRANDING & MARCAS (Solo imagen derecha) ---------- */
@@ -4636,6 +4878,9 @@
         const previewIframe = document.getElementById('webPreviewIframe');
         const desktopBtn = document.getElementById('webModeDesktop');
         const mobileBtn = document.getElementById('webModeMobile');
+        const zoomOutBtn = document.getElementById('webZoomOutBtn');
+        const zoomResetBtn = document.getElementById('webZoomResetBtn');
+        const zoomInBtn = document.getElementById('webZoomInBtn');
         const prevBtn = document.getElementById('webPrevBtn');
         const nextBtn = document.getElementById('webNextBtn');
         const viewportBadge = document.getElementById('webViewportBadge');
@@ -4648,7 +4893,7 @@
         const sites = [
           {
             title: 'Estudio Kinetik',
-            url: 'https://example.com',
+            url: 'https://google.com',
             stack: 'Stack: HTML · CSS Grid · JavaScript · Parallax',
             accent: '#0099FF'
           },
@@ -4740,6 +4985,16 @@
           iframeWrap.classList.remove('is-switching');
         });
 
+        let previewZoom = 0.6;
+
+        function setPreviewZoom(nextZoom) {
+          previewZoom = clampPreviewZoom(nextZoom, 0.4, 1);
+          frame.style.setProperty('--web-preview-zoom', String(previewZoom));
+          if (zoomResetBtn) {
+            zoomResetBtn.textContent = `${Math.round(previewZoom * 100)}%`;
+          }
+        }
+
         function setViewportMode(isMobile) {
           frame.classList.toggle('is-mobile-view', isMobile);
           if (desktopBtn) desktopBtn.classList.toggle('active', !isMobile);
@@ -4759,6 +5014,12 @@
 
         if (desktopBtn) desktopBtn.addEventListener('click', () => setViewportMode(false));
         if (mobileBtn) mobileBtn.addEventListener('click', () => setViewportMode(true));
+
+        if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => setPreviewZoom(previewZoom - 0.1));
+        if (zoomInBtn) zoomInBtn.addEventListener('click', () => setPreviewZoom(previewZoom + 0.1));
+        if (zoomResetBtn) zoomResetBtn.addEventListener('click', () => setPreviewZoom(0.6));
+
+        setPreviewZoom(0.6);
 
         /* Swipe right / left gesture on Slide 7 (selector strip + stage) */
         let webTouchStartX = 0;
