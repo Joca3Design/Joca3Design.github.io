@@ -587,7 +587,6 @@
       line-height: 1.05;
       color: var(--text-main);
       text-wrap: balance;
-      text-transform: uppercase;
     }
 
     .section-title .accent {
@@ -817,10 +816,6 @@
     /* ==========================================================================
        8. SLIDE 2 — ÍNDICE INTERACTIVO
        ========================================================================== */
-    section#slide2{
-      overflow-y: hidden;
-    }
-
     #slide2 .slide-glow {
       bottom: -140px;
       left: -100px;
@@ -1486,6 +1481,9 @@
         padding-left: 0;
         border-left: none;
       }
+      .social-hint{
+        color: transparent;
+      }
       .social-copy {
         font-size: 0.9rem;
       }
@@ -1505,11 +1503,12 @@
        11. SLIDE 5 — REELS & MOTION GRAPHICS (Auto, Click/Hover, Mobile Swipe)
        ========================================================================== */
     #slide5 .slide-inner {
-      height: 85%;
+      height: 100%;
       max-width: 1320px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 14px;
     }
 
     .reels-topbar {
@@ -2029,68 +2028,15 @@
     .web-stage {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       align-items: stretch;
     }
 
     .web-stage-toolbar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 10px;
-    }
-
-    .web-toolbar-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .web-zoom-control {
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      padding: 3px;
-      border-radius: 999px;
-      border: 1px solid var(--hairline);
-      background: rgba(255, 255, 255, 0.02);
-      flex-shrink: 0;
-    }
-
-    .web-zoom-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.18s ease, color 0.18s ease;
-    }
-
-    .web-zoom-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-    }
-
-    .web-zoom-readout {
-      padding: 0 6px;
-      height: 24px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-main);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.18s ease, color 0.18s ease;
-    }
-
-    .web-zoom-readout:hover {
-      color: var(--accent);
     }
 
     .web-url-text {
@@ -2104,157 +2050,84 @@
       flex: 1;
     }
 
-    .web-mode-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px;
-      border-radius: 999px;
-      border: 1px solid var(--hairline);
-      background: rgba(255, 255, 255, 0.02);
-      flex-shrink: 0;
-    }
-
-    .web-mode-btn {
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .web-mode-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .web-preview-shell {
+    .web-mockup-shell {
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 310px;
-    }
-
-    .web-browser-frame {
-      --web-preview-zoom: 0.6;
       width: 100%;
-      aspect-ratio: 16 / 10;
-      max-height: 340px;
-      border-radius: 16px;
-      border: 1px solid var(--hairline-strong);
-      background: #0a0d13;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.55);
-      transition:
-        width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        aspect-ratio 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        border-radius 0.45s ease;
     }
 
-    .web-browser-frame.is-mobile-view {
-      width: 210px;
-      aspect-ratio: 9 / 16;
-      max-height: 350px;
-      border-radius: 26px;
-      border-width: 2px;
-    }
-
-    .web-browser-chrome {
-      height: 30px;
-      padding: 0 12px;
-      border-bottom: 1px solid var(--hairline);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255, 255, 255, 0.02);
-      flex-shrink: 0;
-    }
-
-    .web-chrome-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .web-chrome-dots span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .web-chrome-dots span:first-child {
-      background: var(--web-accent, var(--accent));
-    }
-
-    .web-chrome-badge {
-      font-size: 0.68rem;
-      color: var(--text-dim);
-      font-weight: 600;
-    }
-
-    .web-iframe-wrap {
-      flex: 1;
-      min-height: 0;
+    .web-mockup-composition {
       position: relative;
+      width: 100%;
+      max-width: 580px;
+      padding-right: 9%;
+      transition: opacity 0.22s ease, transform 0.34s var(--ease-out-expo);
+    }
+
+    .web-mockup-composition.is-switching {
+      opacity: 0.45;
+      transform: scale(0.988);
+    }
+
+    .web-desktop-mockup {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.58));
+    }
+
+    .web-desktop-screen {
+      position: absolute;
+      left: 8.85%;
+      top: 6.65%;
+      width: 82.3%;
+      height: 65%;
+      border-radius: 8px 8px 3px 3px;
       overflow: hidden;
       background: #0c1018;
-      transition: opacity 0.25s ease, transform 0.35s var(--ease-out-expo);
+      z-index: 1;
     }
 
-    .web-iframe-wrap.is-switching {
-      opacity: 0.45;
-      transform: scale(0.985);
-    }
-
-    .web-iframe-wrap.is-sliding-next {
-      animation: webSlideNext 0.38s var(--ease-out-expo);
-    }
-
-    .web-iframe-wrap.is-sliding-prev {
-      animation: webSlidePrev 0.38s var(--ease-out-expo);
-    }
-
-    @keyframes webSlideNext {
-      from {
-        opacity: 0.35;
-        transform: translate3d(28px, 0, 0) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-    }
-
-    @keyframes webSlidePrev {
-      from {
-        opacity: 0.35;
-        transform: translate3d(-28px, 0, 0) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-    }
-
-    .web-preview-iframe {
+    .web-mobile-mockup {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: calc(100% / var(--web-preview-zoom, 0.6));
-      height: calc(100% / var(--web-preview-zoom, 0.6));
-      transform: scale(var(--web-preview-zoom, 0.6));
-      transform-origin: 0 0;
-      border: 0;
-      display: block;
-      background: #ffffff;
-      transition: width 0.22s ease, height 0.22s ease, transform 0.22s ease;
+      right: 0;
+      bottom: 4%;
+      width: 24.5%;
+      aspect-ratio: 2 / 3;
+      z-index: 4;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.78));
     }
 
-    .web-mobile-bar {
-      display: none;
+    .web-mobile-screen {
+      position: absolute;
+      left: 16.2%;
+      top: 3.85%;
+      width: 67.6%;
+      height: 92.3%;
+      border-radius: 11% / 5.2%;
+      overflow: hidden;
+      background: #0c1018;
+      z-index: 1;
+    }
+
+    .web-screen-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .web-frame-overlay {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      z-index: 2;
+      pointer-events: none;
+      user-select: none;
     }
 
     .web-stage-footer {
@@ -2271,150 +2144,86 @@
     }
 
     @media (max-width: 960px) {
+      #slideWebsites .slide-inner {
+        margin-top: auto;
+        margin-bottom: auto;
+      }
       .web-grid {
-        grid-template-columns: minmax(0, 1fr);
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
         width: 100%;
         gap: 10px;
       }
-      .web-left {
-        min-width: 0;
-        width: 100%;
-        gap: 8px;
+      .web-left,
+      .web-stage {
+        display: contents;
       }
       #slideWebsites .section-title {
-        font-size: 1.65rem;
+        order: 1;
+        font-size: 1.75rem;
       }
-      .web-list {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 8px;
-        width: 100%;
-        max-width: 100%;
-        overflow-x: auto;
-        scroll-snap-type: x proximity;
-        scrollbar-width: none;
-        border-top: none;
-        padding: 2px 2px 4px;
-        touch-action: pan-y;
-      }
-      .web-list::-webkit-scrollbar {
+      .web-stage-toolbar {
         display: none;
       }
-      .web-item {
-        width: auto;
-        flex: 0 0 auto;
-        scroll-snap-align: center;
-        padding: 8px 14px;
-        border-radius: 999px;
-        border: 1px solid var(--hairline);
-        background: rgba(255, 255, 255, 0.025);
-        gap: 6px;
-        transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s var(--ease-out-expo);
-      }
-      .web-item:hover,
-      .web-item.active {
-        padding-left: 14px;
-        border-color: var(--accent);
-        background: rgba(0, 153, 255, 0.14);
-        transform: translateY(-1px);
-      }
-      .web-item-title {
-        font-size: 0.82rem;
-        white-space: nowrap;
-      }
-      .web-item-meta,
-      .web-item-year {
-        display: none;
-      }
-      .web-stage {
-        min-width: 0;
-        width: 100%;
-        gap: 8px;
-        touch-action: pan-y;
-      }
-      .web-stage-toolbar,
       .web-stage-footer {
+        order: 2;
         width: 100%;
         min-width: 0;
-      }
-      .web-url-text {
-        min-width: 0;
-        flex: 1;
-      }
-      .web-preview-shell {
-        min-height: 215px;
-      }
-      .web-browser-frame {
-        max-height: 235px;
-      }
-      .web-browser-frame.is-mobile-view {
-        width: 155px;
-        max-height: 255px;
-      }
-      .web-mobile-bar {
-        display: flex;
+        flex-wrap: nowrap;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        padding: 6px 8px;
-        border-radius: 999px;
-        border: 1px solid var(--hairline);
-        background: rgba(255, 255, 255, 0.02);
-        touch-action: pan-y;
-      }
-      .web-swipe-btn {
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        border: 1px solid var(--hairline);
-        background: var(--surface);
-        color: var(--text-main);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.75rem;
-        flex-shrink: 0;
-        transition: border-color 0.18s ease, background-color 0.18s ease;
-      }
-      .web-swipe-btn:hover {
-        border-color: var(--accent);
-        background: var(--accent-soft);
-      }
-      .web-mobile-center {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        min-width: 0;
-      }
-      .web-swipe-hint {
-        font-size: 0.72rem;
-        color: var(--text-muted);
-        white-space: nowrap;
-      }
-      .web-mobile-dots {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-      }
-      .web-mobile-dot {
-        width: 14px;
-        height: 4px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.22);
-        transition: width 0.25s var(--ease-out-expo), background-color 0.25s ease;
-      }
-      .web-mobile-dot.active {
-        width: 24px;
-        background: var(--accent);
       }
       .web-stack-text {
-        font-size: 0.74rem;
+        font-size: 0.72rem;
+        line-height: 1.35;
+        min-width: 0;
       }
       .web-stage-footer .btn-secondary {
-        padding: 8px 14px;
-        min-height: 36px;
-        font-size: 0.8rem;
+        padding: 7px 13px;
+        min-height: 34px;
+        font-size: 0.78rem;
+        flex-shrink: 0;
+      }
+      .web-mockup-shell {
+        order: 3;
+        width: 100%;
+        padding: 2px 0;
+      }
+      .web-mockup-composition {
+        max-width: 340px;
+        padding-right: 6%;
+      }
+      .web-mobile-mockup {
+        width: 26%;
+        bottom: 2%;
+      }
+      .web-list {
+        order: 4;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        border-top: 1px solid var(--hairline);
+        padding: 0;
+        overflow: visible;
+      }
+      .web-item {
+        padding: 9px 6px;
+        gap: 10px;
+      }
+      .web-item:hover,
+      .web-item.active {
+        padding-left: 12px;
+      }
+      .web-item-title {
+        font-size: 0.92rem;
+      }
+      .web-item-meta {
+        font-size: 0.72rem;
+      }
+      .web-item-year {
+        font-size: 0.74rem;
       }
     }
 
@@ -2617,7 +2426,7 @@
       }
       .contact-grid {
         grid-template-columns: 1fr;
-        gap: 50px;
+        gap: 14px;
       }
       .contact-info {
         gap: 8px;
@@ -3326,7 +3135,7 @@
           </div>
           <div class="character-overlay">
             <img
-              src="/Imagenes/scrollingChar.webp"
+              src="/Imagenes/scrollingChar.png"
               alt="Personaje desplazándose"
               onerror="this.parentElement.classList.add('hidden-missing');"
             />
@@ -3479,53 +3288,34 @@
           <div class="web-stage">
             <div class="web-stage-toolbar">
               <span class="web-url-text" id="webUrlLabel">https://example.com</span>
-              <div class="web-toolbar-controls">
-                <div class="web-zoom-control" role="group" aria-label="Zoom de la vista previa">
-                  <button type="button" class="web-zoom-btn" id="webZoomOutBtn" aria-label="Reducir zoom de vista previa">−</button>
-                  <button type="button" class="web-zoom-readout tabular-nums" id="webZoomResetBtn" aria-label="Restablecer zoom al 60%" title="Restablecer al 60%">60%</button>
-                  <button type="button" class="web-zoom-btn" id="webZoomInBtn" aria-label="Aumentar zoom de vista previa">+</button>
-                </div>
-                <div class="web-mode-toggle" role="group" aria-label="Cambiar vista del sitio">
-                  <button type="button" class="web-mode-btn active" id="webModeDesktop">Desktop</button>
-                  <button type="button" class="web-mode-btn" id="webModeMobile">Móvil</button>
-                </div>
-              </div>
             </div>
 
-            <div class="web-preview-shell">
-              <div class="web-browser-frame" id="webBrowserFrame">
-                <div class="web-browser-chrome">
-                  <div class="web-chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <span class="web-chrome-badge" id="webViewportBadge">1440 × 900</span>
+            <div class="web-mockup-shell">
+              <div class="web-mockup-composition" id="webMockupComposition">
+                <div class="web-desktop-mockup">
+                  <div class="web-desktop-screen">
+                    <img id="webDesktopImg" class="web-screen-img" src="" alt="Vista desktop del sitio web" />
+                  </div>
+                  <img
+                    src="/Imagenes/DesktopMockupFrame.webp"
+                    class="web-frame-overlay"
+                    alt=""
+                    aria-hidden="true"
+                  />
                 </div>
-                <div class="web-iframe-wrap" id="webIframeWrap">
-                  <iframe
-                    id="webPreviewIframe"
-                    class="web-preview-iframe"
-                    src="https://example.com"
-                    title="Vista previa del sitio web"
-                    loading="lazy"
-                  ></iframe>
-                </div>
-              </div>
-            </div>
 
-            <div class="web-mobile-bar" id="webMobileBar" aria-label="Control táctil de sitios web">
-              <button type="button" class="web-swipe-btn" id="webPrevBtn" aria-label="Sitio anterior">
-                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-              </button>
-              <div class="web-mobile-center">
-                <span class="web-swipe-hint">Desliza para cambiar</span>
-                <div class="web-mobile-dots" id="webMobileDots" aria-hidden="true">
-                  <span class="web-mobile-dot active"></span>
-                  <span class="web-mobile-dot"></span>
-                  <span class="web-mobile-dot"></span>
-                  <span class="web-mobile-dot"></span>
+                <div class="web-mobile-mockup">
+                  <div class="web-mobile-screen">
+                    <img id="webMobileImg" class="web-screen-img" src="" alt="Vista móvil del sitio web" />
+                  </div>
+                  <img
+                    src="/Imagenes/MobileMockupFrame.webp"
+                    class="web-frame-overlay"
+                    alt=""
+                    aria-hidden="true"
+                  />
                 </div>
               </div>
-              <button type="button" class="web-swipe-btn" id="webNextBtn" aria-label="Siguiente sitio">
-                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-              </button>
             </div>
 
             <div class="web-stage-footer">
@@ -4049,13 +3839,6 @@
         if (iframe) {
           iframe.addEventListener('load', bindIframeBridge);
           bindIframeBridge();
-        }
-
-        const webPreviewIframe = document.getElementById('webPreviewIframe');
-        if (webPreviewIframe) {
-          webPreviewIframe.addEventListener('mouseenter', () => {
-            document.body.classList.remove('cursor-visible', 'cursor-hover');
-          });
         }
       })();
 
@@ -4867,199 +4650,305 @@
         renderBrand(0);
       })();
 
-      /* ---------- SLIDE 7 (NUEVO): MIS SITIOS WEB ---------- */
+      /* ---------- SLIDE 7 (NUEVO): MIS SITIOS WEB (Static Mockups Behind PNG Frames, Button Selection) ---------- */
       (function initWebsitesSlide() {
-        const slideWeb = document.getElementById('slideWebsites');
-        const webList = document.getElementById('webList');
         const items = Array.from(document.querySelectorAll('.web-item'));
-        const mobileDots = Array.from(document.querySelectorAll('#webMobileDots .web-mobile-dot'));
         const urlEl = document.getElementById('webUrlLabel');
-        const frame = document.getElementById('webBrowserFrame');
-        const iframeWrap = document.getElementById('webIframeWrap');
-        const previewIframe = document.getElementById('webPreviewIframe');
-        const desktopBtn = document.getElementById('webModeDesktop');
-        const mobileBtn = document.getElementById('webModeMobile');
-        const zoomOutBtn = document.getElementById('webZoomOutBtn');
-        const zoomResetBtn = document.getElementById('webZoomResetBtn');
-        const zoomInBtn = document.getElementById('webZoomInBtn');
-        const prevBtn = document.getElementById('webPrevBtn');
-        const nextBtn = document.getElementById('webNextBtn');
-        const viewportBadge = document.getElementById('webViewportBadge');
+        const composition = document.getElementById('webMockupComposition');
+        const desktopImg = document.getElementById('webDesktopImg');
+        const mobileImg = document.getElementById('webMobileImg');
         const stackEl = document.getElementById('webStackText');
         const liveLink = document.getElementById('webLiveLink');
 
-        if (!slideWeb || !frame || !iframeWrap || !previewIframe || items.length === 0) return;
+        if (!composition || !desktopImg || !mobileImg || items.length === 0) return;
 
-        // Sustituye estas URLs placeholder por los enlaces reales de tus sitios web
+        function svgUri(markup) {
+          return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(markup);
+        }
+
+        // Sustituye cada "desktopImage" (panorámica 1900x1000) y "mobileImage" (vertical 900x1860) por tus capturas reales
         const sites = [
           {
             title: 'Estudio Kinetik',
-            url: 'https://www.google.com/',
+            url: 'https://example.com',
             stack: 'Stack: HTML · CSS Grid · JavaScript · Parallax',
-            accent: '#0099FF'
+            desktopImage: svgUri(`
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1000" width="1900" height="1000">
+                <defs>
+                  <linearGradient id="kbg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#07111E"/>
+                    <stop offset="100%" stop-color="#0F1F36"/>
+                  </linearGradient>
+                </defs>
+                <rect width="1900" height="1000" fill="url(#kbg)"/>
+                <rect x="0" y="0" width="1900" height="84" fill="#060C16" fill-opacity="0.92"/>
+                <circle cx="96" cy="42" r="16" fill="#0099FF"/>
+                <text x="128" y="49" fill="#F8FAFC" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="24">ESTUDIO KINETIK</text>
+                <text x="1260" y="49" fill="#94A3B8" font-family="Arial, sans-serif" font-size="18">Proyectos</text>
+                <text x="1400" y="49" fill="#94A3B8" font-family="Arial, sans-serif" font-size="18">Estudio</text>
+                <rect x="1530" y="20" width="220" height="44" rx="22" fill="#0099FF"/>
+                <text x="1640" y="49" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="700" font-size="18">Iniciar proyecto</text>
+                <text x="110" y="250" fill="#38BDF8" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="4">DIRECCIÓN VISUAL · MOTION WEB</text>
+                <text x="110" y="345" fill="#FFFFFF" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="86">Sistemas digitales</text>
+                <text x="110" y="438" fill="#0099FF" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="86">con ritmo propio.</text>
+                <text x="110" y="510" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="26">Arquitectura editorial y microinteracciones de alta precisión para marcas creativas.</text>
+                <rect x="110" y="575" width="240" height="62" rx="31" fill="#0099FF"/>
+                <text x="230" y="614" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="700" font-size="22">Ver casos</text>
+                <rect x="1080" y="185" width="700" height="470" rx="26" fill="#0A1729" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2"/>
+                <rect x="1140" y="250" width="84" height="290" rx="42" fill="#0099FF"/>
+                <rect x="1256" y="190" width="84" height="410" rx="42" fill="#F8FAFC"/>
+                <rect x="1372" y="235" width="84" height="320" rx="42" fill="#38BDF8"/>
+                <rect x="1488" y="285" width="84" height="220" rx="42" fill="#0077CC"/>
+                <rect x="1604" y="250" width="84" height="290" rx="42" fill="#E0F2FE"/>
+                <rect x="110" y="720" width="520" height="210" rx="20" fill="#0B1626" stroke="#1E293B" stroke-width="2"/>
+                <text x="148" y="782" fill="#F8FAFC" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="30">01 · Acústica &amp; Web</text>
+                <text x="148" y="830" fill="#94A3B8" font-family="Arial, sans-serif" font-size="21">Experiencia interactiva con scroll cinético.</text>
+                <rect x="690" y="720" width="520" height="210" rx="20" fill="#0B1626" stroke="#1E293B" stroke-width="2"/>
+                <text x="728" y="782" fill="#F8FAFC" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="30">02 · Identidad Modular</text>
+                <text x="728" y="830" fill="#94A3B8" font-family="Arial, sans-serif" font-size="21">Sistema tipográfico responsivo multipantalla.</text>
+                <rect x="1270" y="720" width="510" height="210" rx="20" fill="#0B1626" stroke="#0099FF" stroke-opacity="0.4" stroke-width="2"/>
+                <text x="1308" y="782" fill="#38BDF8" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="30">03 · Showreel Live</text>
+                <text x="1308" y="830" fill="#94A3B8" font-family="Arial, sans-serif" font-size="21">Animaciones SVG a 60fps en navegador.</text>
+              </svg>
+            `),
+            mobileImage: svgUri(`
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1860" width="900" height="1860">
+                <rect width="900" height="1860" fill="#07111E"/>
+                <rect x="0" y="96" width="900" height="110" fill="#060C16"/>
+                <circle cx="88" cy="151" r="24" fill="#0099FF"/>
+                <text x="132" y="162" fill="#F8FAFC" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="34">KINETIK</text>
+                <rect x="760" y="136" width="76" height="8" rx="4" fill="#F8FAFC"/>
+                <rect x="760" y="158" width="76" height="8" rx="4" fill="#0099FF"/>
+                <text x="64" y="330" fill="#38BDF8" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="28" letter-spacing="4">MOTION WEB</text>
+                <text x="64" y="438" fill="#FFFFFF" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="92">Sistemas</text>
+                <text x="64" y="538" fill="#FFFFFF" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="92">digitales</text>
+                <text x="64" y="638" fill="#0099FF" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="92">con ritmo.</text>
+                <text x="64" y="720" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="32">Arquitectura editorial y movimiento.</text>
+                <rect x="64" y="790" width="380" height="88" rx="44" fill="#0099FF"/>
+                <text x="254" y="846" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="700" font-size="32">Explorar casos</text>
+                <rect x="64" y="950" width="772" height="540" rx="40" fill="#0A1729" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="3"/>
+                <rect x="176" y="1065" width="90" height="310" rx="45" fill="#0099FF"/>
+                <rect x="306" y="1000" width="90" height="440" rx="45" fill="#F8FAFC"/>
+                <rect x="436" y="1045" width="90" height="350" rx="45" fill="#38BDF8"/>
+                <rect x="566" y="1100" width="90" height="240" rx="45" fill="#0077CC"/>
+                <rect x="64" y="1540" width="772" height="240" rx="34" fill="#0B1626" stroke="#1E293B" stroke-width="3"/>
+                <text x="112" y="1635" fill="#FFFFFF" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="40">01 · Acústica Web</text>
+                <text x="112" y="1700" fill="#94A3B8" font-family="Arial, sans-serif" font-size="30">Prototipos interactivos en tiempo real.</text>
+              </svg>
+            `)
           },
           {
             title: 'Nébula Skincare',
             url: 'https://example.org',
             stack: 'Stack: React · TypeScript · CSS Motion · UI System',
-            accent: '#34D399'
+            desktopImage: svgUri(`
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1000" width="1900" height="1000">
+                <rect width="1900" height="1000" fill="#F5F2EB"/>
+                <rect x="0" y="0" width="1900" height="86" fill="#EDE7DC"/>
+                <text x="110" y="54" fill="#102A24" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="28" letter-spacing="4">NÉBULA BOTÁNICA</text>
+                <text x="1320" y="53" fill="#194B3F" font-family="Arial, sans-serif" font-size="19">Catálogo</text>
+                <text x="1450" y="53" fill="#194B3F" font-family="Arial, sans-serif" font-size="19">Ritual</text>
+                <rect x="1560" y="21" width="210" height="44" rx="22" fill="#102A24"/>
+                <text x="1665" y="50" text-anchor="middle" fill="#F5F2EB" font-family="Arial, sans-serif" font-weight="700" font-size="18">Bolsa (2)</text>
+                <rect x="980" y="130" width="810" height="790" rx="34" fill="#102A24"/>
+                <circle cx="1385" cy="510" r="240" fill="#194B3F"/>
+                <rect x="1310" y="360" width="150" height="290" rx="34" fill="#F5F2EB"/>
+                <rect x="1348" y="305" width="74" height="65" rx="12" fill="#34D399"/>
+                <text x="1385" y="505" text-anchor="middle" fill="#102A24" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="24">SERUM</text>
+                <text x="110" y="275" fill="#194B3F" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="4">SKINCARE ORGÁNICO</text>
+                <text x="110" y="385" fill="#102A24" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="92">Pureza diaria</text>
+                <text x="110" y="482" fill="#194B3F" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="92">para tu piel.</text>
+                <text x="110" y="562" fill="#475569" font-family="Arial, sans-serif" font-size="27">Fórmulas botánicas prensadas en frío con envases reciclables.</text>
+                <rect x="110" y="635" width="270" height="68" rx="34" fill="#102A24"/>
+                <text x="245" y="678" text-anchor="middle" fill="#F5F2EB" font-family="Arial, sans-serif" font-weight="700" font-size="22">Comprar colección</text>
+                <rect x="110" y="765" width="250" height="140" rx="22" fill="#FFFFFF"/>
+                <text x="142" y="822" fill="#102A24" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="36">100%</text>
+                <text x="142" y="868" fill="#475569" font-family="Arial, sans-serif" font-size="20">Ingredientes puros</text>
+                <rect x="390" y="765" width="250" height="140" rx="22" fill="#FFFFFF"/>
+                <text x="422" y="822" fill="#194B3F" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="36">4.9 ★</text>
+                <text x="422" y="868" fill="#475569" font-family="Arial, sans-serif" font-size="20">Reseñas verificadas</text>
+              </svg>
+            `),
+            mobileImage: svgUri(`
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1860" width="900" height="1860">
+                <rect width="900" height="1860" fill="#F5F2EB"/>
+                <rect x="0" y="96" width="900" height="110" fill="#EDE7DC"/>
+                <text x="64" y="165" fill="#102A24" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="36" letter-spacing="4">NÉBULA</text>
+                <rect x="700" y="124" width="136" height="54" rx="27" fill="#102A24"/>
+                <text x="768" y="160" text-anchor="middle" fill="#F5F2EB" font-family="Arial, sans-serif" font-weight="700" font-size="24">Bolsa</text>
+                <text x="64" y="330" fill="#194B3F" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="28" letter-spacing="4">SKINCARE PURO</text>
+                <text x="64" y="438" fill="#102A24" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="94">Pureza</text>
+                <text x="64" y="540" fill="#194B3F" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="94">botánica.</text>
+                <rect x="64" y="615" width="772" height="690" rx="44" fill="#102A24"/>
+                <circle cx="450" cy="960" r="230" fill="#194B3F"/>
+                <rect x="360" y="790" width="180" height="330" rx="40" fill="#F5F2EB"/>
+                <rect x="405" y="725" width="90" height="75" rx="16" fill="#34D399"/>
+                <text x="450" y="960" text-anchor="middle" fill="#102A24" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="28">SERUM</text>
+                <rect x="64" y="1365" width="772" height="110" rx="55" fill="#102A24"/>
+                <text x="450" y="1432" text-anchor="middle" fill="#F5F2EB" font-family="Arial, sans-serif" font-weight="700" font-size="34">Explorar catálogo</text>
+                <rect x="64" y="1525" width="370" height="230" rx="32" fill="#FFFFFF"/>
+                <text x="104" y="1620" fill="#102A24" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="48">100%</text>
+                <text x="104" y="1685" fill="#475569" font-family="Arial, sans-serif" font-size="28">Orgánico</text>
+                <rect x="466" y="1525" width="370" height="230" rx="32" fill="#FFFFFF"/>
+                <text x="506" y="1620" fill="#194B3F" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="48">4.9 ★</text>
+                <text x="506" y="1685" fill="#475569" font-family="Arial, sans-serif" font-size="28">Valoración</text>
+              </svg>
+            `)
           },
           {
             title: 'Festival Pulso',
             url: 'https://example.net',
             stack: 'Stack: TypeScript · Animación SVG · Responsive Grid',
-            accent: '#FF5C35'
+            desktopImage: svgUri(`
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1000" width="1900" height="1000">
+                <rect width="1900" height="1000" fill="#110E14"/>
+                <circle cx="1520" cy="240" r="340" fill="#FF5C35" fill-opacity="0.22"/>
+                <rect x="0" y="0" width="1900" height="84" fill="#19141E"/>
+                <text x="110" y="52" fill="#FAFAFA" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="28">PULSO FEST · 25</text>
+                <rect x="1550" y="20" width="230" height="44" rx="22" fill="#FF5C35"/>
+                <text x="1665" y="49" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="700" font-size="18">Boletos</text>
+                <text x="110" y="230" fill="#FF5C35" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="26" letter-spacing="5">CDMX · 14–16 NOVIEMBRE</text>
+                <text x="110" y="355" fill="#FAFAFA" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="112">FESTIVAL</text>
+                <text x="110" y="472" fill="#FF5C35" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="112">PULSO</text>
+                <text x="110" y="555" fill="#D4D4D8" font-family="Arial, sans-serif" font-size="28">Tres escenarios de música electrónica, arte visual y performance en vivo.</text>
+                <rect x="110" y="640" width="530" height="260" rx="24" fill="#1C1622" stroke="#FF5C35" stroke-width="2"/>
+                <text x="148" y="705" fill="#FF5C35" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="24">ESCENARIO A · VIERNES</text>
+                <text x="148" y="772" fill="#FAFAFA" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="44">SOLARIS LIVE</text>
+                <text x="148" y="832" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="24">22:30 HRS · AUDIO + VISUALES</text>
+                <rect x="685" y="640" width="530" height="260" rx="24" fill="#1C1622" stroke="#2E2638" stroke-width="2"/>
+                <text x="723" y="705" fill="#FDBA74" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="24">ESCENARIO B · SÁBADO</text>
+                <text x="723" y="772" fill="#FAFAFA" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="44">KINETA DUO</text>
+                <text x="723" y="832" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="24">23:45 HRS · MODULAR SET</text>
+                <rect x="1260" y="640" width="530" height="260" rx="24" fill="#FF5C35"/>
+                <text x="1298" y="705" fill="#110E14" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="24">ESCENARIO C · DOMINGO</text>
+                <text x="1298" y="772" fill="#FFFFFF" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="44">VÓRTICE 3D</text>
+                <text x="1298" y="832" fill="#FFF7ED" font-family="Arial, sans-serif" font-size="24">21:00 HRS · CLAUSURA AV</text>
+              </svg>
+            `),
+            mobileImage: svgUri(`
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1860" width="900" height="1860">
+                <rect width="900" height="1860" fill="#110E14"/>
+                <circle cx="720" cy="360" r="280" fill="#FF5C35" fill-opacity="0.22"/>
+                <rect x="0" y="96" width="900" height="110" fill="#19141E"/>
+                <text x="64" y="165" fill="#FAFAFA" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="36">PULSO 25</text>
+                <rect x="650" y="122" width="186" height="56" rx="28" fill="#FF5C35"/>
+                <text x="743" y="159" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="700" font-size="24">Boletos</text>
+                <text x="64" y="320" fill="#FF5C35" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="28" letter-spacing="4">CDMX · NOV 2025</text>
+                <text x="64" y="440" fill="#FAFAFA" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="112">PULSO</text>
+                <text x="64" y="545" fill="#FF5C35" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="90">LINEUP</text>
+                <rect x="64" y="640" width="772" height="320" rx="34" fill="#1C1622" stroke="#FF5C35" stroke-width="3"/>
+                <text x="112" y="725" fill="#FF5C35" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="28">ESCENARIO A · VIERNES</text>
+                <text x="112" y="810" fill="#FAFAFA" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="52">SOLARIS LIVE</text>
+                <text x="112" y="885" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="30">22:30 HRS · AUDIO + 3D</text>
+                <rect x="64" y="1010" width="772" height="320" rx="34" fill="#1C1622" stroke="#2E2638" stroke-width="3"/>
+                <text x="112" y="1095" fill="#FDBA74" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="28">ESCENARIO B · SÁBADO</text>
+                <text x="112" y="1180" fill="#FAFAFA" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="52">KINETA DUO</text>
+                <text x="112" y="1255" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="30">23:45 HRS · MODULAR</text>
+                <rect x="64" y="1380" width="772" height="320" rx="34" fill="#FF5C35"/>
+                <text x="112" y="1465" fill="#110E14" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="28">ESCENARIO C · DOMINGO</text>
+                <text x="112" y="1550" fill="#FFFFFF" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="52">VÓRTICE 3D</text>
+                <text x="112" y="1625" fill="#FFF7ED" font-family="Arial, sans-serif" font-size="30">21:00 HRS · CLAUSURA</text>
+              </svg>
+            `)
           },
           {
             title: 'Café Origen',
             url: 'https://example.com/?proyecto=origen',
             stack: 'Stack: HTML5 · CSS Variables · JavaScript · SVG',
-            accent: '#F59E0B'
+            desktopImage: svgUri(`
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1000" width="1900" height="1000">
+                <rect width="1900" height="1000" fill="#1A130B"/>
+                <rect x="0" y="0" width="1900" height="84" fill="#130E08"/>
+                <text x="110" y="53" fill="#FFFBEB" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="28" letter-spacing="4">CAFÉ ORIGEN</text>
+                <rect x="1520" y="20" width="260" height="44" rx="22" fill="#F59E0B"/>
+                <text x="1650" y="49" text-anchor="middle" fill="#1A130B" font-family="Arial, sans-serif" font-weight="800" font-size="18">Reservar cata</text>
+                <rect x="1030" y="145" width="750" height="760" rx="34" fill="#291D10" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="2"/>
+                <circle cx="1405" cy="485" r="215" fill="#D97706" fill-opacity="0.24"/>
+                <circle cx="1405" cy="485" r="145" fill="#FFFBEB"/>
+                <circle cx="1405" cy="485" r="105" fill="#451A03"/>
+                <text x="1405" y="795" text-anchor="middle" fill="#FDE68A" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="28">VERACRUZ · ALTURA 1,450M</text>
+                <text x="110" y="275" fill="#F59E0B" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="4">TOSTADO ARTESANAL</text>
+                <text x="110" y="385" fill="#FFFBEB" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="88">Del cafetal</text>
+                <text x="110" y="482" fill="#F59E0B" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="88">a tu mesa.</text>
+                <text x="110" y="562" fill="#FDE68A" font-family="Arial, sans-serif" font-size="27">Lotes únicos de especialidad, método pour-over y barra experimental.</text>
+                <rect x="110" y="640" width="275" height="68" rx="34" fill="#F59E0B"/>
+                <text x="247" y="683" text-anchor="middle" fill="#1A130B" font-family="Arial, sans-serif" font-weight="800" font-size="22">Explorar menú</text>
+                <rect x="110" y="768" width="840" height="136" rx="22" fill="#24190E"/>
+                <text x="150" y="825" fill="#FFFBEB" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="30">Notas de cata · Chocolate amargo, miel y cítricos</text>
+                <text x="150" y="870" fill="#FDE68A" font-family="Arial, sans-serif" font-size="21">Cosecha de temporada · Envío directo en grano o molido</text>
+              </svg>
+            `),
+            mobileImage: svgUri(`
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1860" width="900" height="1860">
+                <rect width="900" height="1860" fill="#1A130B"/>
+                <rect x="0" y="96" width="900" height="110" fill="#130E08"/>
+                <text x="64" y="165" fill="#FFFBEB" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="36" letter-spacing="3">ORIGEN</text>
+                <rect x="610" y="122" width="226" height="56" rx="28" fill="#F59E0B"/>
+                <text x="723" y="159" text-anchor="middle" fill="#1A130B" font-family="Arial, sans-serif" font-weight="800" font-size="24">Reservar</text>
+                <text x="64" y="330" fill="#F59E0B" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="28" letter-spacing="4">TUESTE ARTESANAL</text>
+                <text x="64" y="438" fill="#FFFBEB" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="92">Del cafetal</text>
+                <text x="64" y="540" fill="#F59E0B" font-family="Outfit, Arial, sans-serif" font-weight="800" font-size="92">a tu mesa.</text>
+                <rect x="64" y="625" width="772" height="640" rx="42" fill="#291D10" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="3"/>
+                <circle cx="450" cy="945" r="215" fill="#FFFBEB"/>
+                <circle cx="450" cy="945" r="158" fill="#451A03"/>
+                <rect x="64" y="1325" width="772" height="108" rx="54" fill="#F59E0B"/>
+                <text x="450" y="1391" text-anchor="middle" fill="#1A130B" font-family="Arial, sans-serif" font-weight="800" font-size="34">Explorar granos</text>
+                <rect x="64" y="1485" width="772" height="270" rx="34" fill="#24190E"/>
+                <text x="110" y="1585" fill="#FFFBEB" font-family="Outfit, Arial, sans-serif" font-weight="700" font-size="38">Veracruz · 1,450m</text>
+                <text x="110" y="1655" fill="#FDE68A" font-family="Arial, sans-serif" font-size="30">Notas a cacao, miel y mandarina.</text>
+              </svg>
+            `)
           }
         ];
 
         let currentSiteIdx = 0;
-        let slideAnimTimer = null;
+        let switchTimer = null;
 
-        function selectSite(targetIdx, direction) {
+        function selectSite(targetIdx) {
           const nextIdx = wrapIndex(targetIdx, sites.length);
           const site = sites[nextIdx];
           if (!site) return;
 
           const changed = nextIdx !== currentSiteIdx;
-          const animClass = direction === 'prev' ? 'is-sliding-prev' : 'is-sliding-next';
           currentSiteIdx = nextIdx;
 
           items.forEach((btn, i) => {
             const active = i === currentSiteIdx;
             btn.classList.toggle('active', active);
             btn.setAttribute('aria-selected', String(active));
-            if (active && webList && window.innerWidth <= 960) {
-              const maxScroll = Math.max(0, webList.scrollWidth - webList.clientWidth);
-              const targetLeft = btn.offsetLeft - (webList.clientWidth - btn.offsetWidth) / 2;
-              webList.scrollTo({
-                left: Math.max(0, Math.min(maxScroll, targetLeft)),
-                behavior: 'smooth'
-              });
-            }
           });
 
-          if (slideWeb.scrollLeft !== 0) slideWeb.scrollLeft = 0;
-          const mainScroller = document.getElementById('mainContainer');
-          if (mainScroller && mainScroller.scrollLeft !== 0) mainScroller.scrollLeft = 0;
-
-          mobileDots.forEach((dot, i) => {
-            dot.classList.toggle('active', i === currentSiteIdx);
-          });
-
-          if (slideAnimTimer) {
-            clearTimeout(slideAnimTimer);
-            slideAnimTimer = null;
-          }
-
-          iframeWrap.classList.remove('is-sliding-next', 'is-sliding-prev');
-          if (changed) {
-            void iframeWrap.offsetWidth;
-            iframeWrap.classList.add(animClass);
-            slideAnimTimer = setTimeout(() => {
-              iframeWrap.classList.remove('is-sliding-next', 'is-sliding-prev');
-            }, 400);
-          }
-
-          iframeWrap.classList.add('is-switching');
-          frame.style.setProperty('--web-accent', site.accent);
           if (urlEl) urlEl.textContent = site.url;
           if (stackEl) stackEl.textContent = site.stack;
           if (liveLink) liveLink.href = site.url;
 
-          if (previewIframe.getAttribute('src') !== site.url) {
-            previewIframe.title = `Vista previa de ${site.title}`;
-            previewIframe.src = site.url;
+          if (switchTimer) {
+            clearTimeout(switchTimer);
+            switchTimer = null;
           }
 
-          setTimeout(() => {
-            iframeWrap.classList.remove('is-switching');
-          }, 220);
-        }
+          const applyImages = () => {
+            desktopImg.src = site.desktopImage;
+            desktopImg.alt = `${site.title} — vista escritorio`;
+            mobileImg.src = site.mobileImage;
+            mobileImg.alt = `${site.title} — vista móvil`;
+          };
 
-        previewIframe.addEventListener('load', () => {
-          iframeWrap.classList.remove('is-switching');
-        });
-
-        let previewZoom = 0.6;
-
-        function setPreviewZoom(nextZoom) {
-          previewZoom = clampPreviewZoom(nextZoom, 0.4, 1);
-          frame.style.setProperty('--web-preview-zoom', String(previewZoom));
-          if (zoomResetBtn) {
-            zoomResetBtn.textContent = `${Math.round(previewZoom * 100)}%`;
+          if (changed) {
+            composition.classList.add('is-switching');
+            switchTimer = setTimeout(() => {
+              applyImages();
+              composition.classList.remove('is-switching');
+            }, 120);
+          } else {
+            applyImages();
           }
-        }
-
-        function setViewportMode(isMobile) {
-          frame.classList.toggle('is-mobile-view', isMobile);
-          if (desktopBtn) desktopBtn.classList.toggle('active', !isMobile);
-          if (mobileBtn) mobileBtn.classList.toggle('active', isMobile);
-          if (viewportBadge) viewportBadge.textContent = isMobile ? '390 × 844' : '1440 × 900';
         }
 
         items.forEach((btn, idx) => {
           btn.addEventListener('click', () => {
-            const dir = idx < currentSiteIdx ? 'prev' : 'next';
-            selectSite(idx, dir);
+            selectSite(idx);
           });
-        });
-
-        if (prevBtn) prevBtn.addEventListener('click', () => selectSite(currentSiteIdx - 1, 'prev'));
-        if (nextBtn) nextBtn.addEventListener('click', () => selectSite(currentSiteIdx + 1, 'next'));
-
-        if (desktopBtn) desktopBtn.addEventListener('click', () => setViewportMode(false));
-        if (mobileBtn) mobileBtn.addEventListener('click', () => setViewportMode(true));
-
-        if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => setPreviewZoom(previewZoom - 0.1));
-        if (zoomInBtn) zoomInBtn.addEventListener('click', () => setPreviewZoom(previewZoom + 0.1));
-        if (zoomResetBtn) zoomResetBtn.addEventListener('click', () => setPreviewZoom(0.6));
-
-        setPreviewZoom(0.6);
-
-        /* Swipe right / left gesture on Slide 7 (selector strip + stage) */
-        let webTouchStartX = 0;
-        let webTouchStartY = 0;
-        let webTouchTracking = false;
-
-        slideWeb.addEventListener(
-          'touchstart',
-          (e) => {
-            if (e.touches.length === 0) return;
-            webTouchStartX = e.touches[0].clientX;
-            webTouchStartY = e.touches[0].clientY;
-            webTouchTracking = true;
-          },
-          { passive: true }
-        );
-
-        slideWeb.addEventListener(
-          'touchend',
-          (e) => {
-            if (!webTouchTracking || e.changedTouches.length === 0) return;
-            webTouchTracking = false;
-            const dx = e.changedTouches[0].clientX - webTouchStartX;
-            const dy = e.changedTouches[0].clientY - webTouchStartY;
-            if (Math.abs(dx) >= 38 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-              if (dx < 0) {
-                selectSite(currentSiteIdx + 1, 'next');
-              } else {
-                selectSite(currentSiteIdx - 1, 'prev');
-              }
-            }
-          },
-          { passive: true }
-        );
-
-        slideWeb.addEventListener('scroll', () => {
-          if (slideWeb.scrollLeft !== 0) {
-            slideWeb.scrollLeft = 0;
-          }
         });
 
         selectSite(0);
