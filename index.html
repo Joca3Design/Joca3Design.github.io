@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JOCA3 DESIGN — Portafolio Interactivo</title>
+  <title>Joca3Design — Portafolio Interactivo</title>
   <meta name="description" content="Portafolio creativo minimalista con slides interactivas, experiencia, carrusel de habilidades, redes sociales, reels y contacto." />
   <meta property="og:title" content="JOCA3 DESIGN — Portafolio Interactivo" />
   <meta property="og:description" content="Portafolio creativo minimalista con slides interactivas, experiencia, carrusel de habilidades, redes sociales, reels y contacto." />
@@ -2812,7 +2812,7 @@
               Soy diseñador multidisciplinario y desarrollador front-end apasionado por unir la dirección visual, el movimiento y el código limpio. Transformo ideas complejas en piezas claras, memorables y funcionales para marcas y productos digitales.
             </p>
             <div class="about-meta-line">
-              <span>Ciudad de México</span>
+              <span>Estado de México</span>
               <span class="sep" aria-hidden="true">·</span>
               <span class="tabular-nums">+5 años de trayectoria</span>
               <span class="sep" aria-hidden="true">·</span>
@@ -3342,7 +3342,7 @@
             </p>
             <button type="button" class="copy-email-btn" id="copyEmailBtn" aria-label="Copiar correo electrónico">
               <i class="fa-regular fa-copy" aria-hidden="true"></i>
-              <span>hola@joca3design.com</span>
+              <span>joca3design@gmail.com</span>
               <span class="copy-badge" id="copyBadge">Copiar</span>
             </button>
           </div>
@@ -3388,7 +3388,7 @@
               </div>
 
               <div class="form-footer">
-                <span class="form-note">Envío directo a mi correo</span>
+                <span class="form-note">¡Me pondré en contacto contigo!</span>
                 <button type="submit" class="btn-primary" id="contactSubmitBtn">
                   <span>Enviar mensaje</span>
                   <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
@@ -3628,7 +3628,9 @@
       const downloadCvBtn = document.getElementById('downloadCvBtn');
       if (downloadCvBtn) {
         downloadCvBtn.addEventListener('click', () => {
-          showToast('CV de ejemplo listo — conecta aquí tu archivo PDF real');
+          const cvUrl = 'https://drive.google.com/uc?export=download&id=18i2ZaN2g42s4HMG0LwNOZpz03dL2EoWl';
+
+          window.open(cvUrl, '_blank');
         });
       }
 
