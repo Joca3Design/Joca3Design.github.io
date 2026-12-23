@@ -260,6 +260,15 @@
     }
     .pane-header .filename{font-size:11.5px;}
   }
+
+  .text-input{display:none;flex:1;min-height:0;margin:10px;padding:10px 12px;resize:none;white-space:pre;tab-size:4;
+    background:var(--bg-1);color:var(--text-0);border:1px solid var(--line);border-radius:8px;font:12.5px/1.55 var(--mono);}
+  .text-input:focus{outline:none;border-color:var(--accent);}
+  .pane.empty .text-input,.pane.editing .text-input{display:block;}
+  .pane.editing .editor-scroll{display:none;}
+  .pane.empty .pane-dropzone{flex:0 0 auto;padding:18px;margin-bottom:0;}
+  .pane.empty .btn-edit{display:none;}
+  .pane.drop-target{outline:2px dashed var(--accent);outline-offset:-4px;background:var(--accent-soft);}
 </style>
 
 </head>
@@ -337,12 +346,14 @@
         <span class="filename placeholder" id="filename-left">No file — paste or drop here</span>
         <span class="lang-badge" id="lang-left" style="display:none;"></span>
         <div class="ph-spacer"></div>
+        <button class="tb-btn btn-edit" id="btn-edit-left">Edit text</button>
       </div>
       <div class="pane-dropzone" id="dropzone-left">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
         <div class="dz-title">Drop a file, click to browse, or <kbd>Ctrl</kbd>+<kbd>V</kbd> to paste</div>
         <div class="dz-sub">.js .ts .py .html .css .cs .cshtml .json … any text file</div>
       </div>
+      <textarea class="text-input" id="text-left" spellcheck="false" aria-label="left text" placeholder="Or type / paste your text here…"></textarea>
     </div>
 
     <div id="spine"><svg id="spine-svg" width="34" height="100%"></svg></div>
@@ -352,12 +363,14 @@
         <span class="filename placeholder" id="filename-right">No file — paste or drop here</span>
         <span class="lang-badge" id="lang-right" style="display:none;"></span>
         <div class="ph-spacer"></div>
+        <button class="tb-btn btn-edit" id="btn-edit-right">Edit text</button>
       </div>
       <div class="pane-dropzone" id="dropzone-right">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
         <div class="dz-title">Drop a file, click to browse, or <kbd>Ctrl</kbd>+<kbd>V</kbd> to paste</div>
         <div class="dz-sub">.js .ts .py .html .css .cs .cshtml .json … any text file</div>
       </div>
+      <textarea class="text-input" id="text-right" spellcheck="false" aria-label="right text" placeholder="Or type / paste your text here…"></textarea>
     </div>
 
     <div id="overview" title="Diff overview — click to jump"></div>
@@ -381,14 +394,6 @@
     <div class="sb-item" id="status-msg">Drop or paste two files to compare</div>
   </div>
 
-</div>
-
-<div class="drop-overlay" id="global-drop-overlay">
-  <div class="drop-card">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
-    <h3>Drop file to compare</h3>
-    <p>Release over the left or right pane</p>
-  </div>
 </div>
 
 <div id="toast">
@@ -419,7 +424,8 @@ const els = {};
  'dropzone-left','dropzone-right','pane-left','pane-right',
  'file-input-left','file-input-right','btn-open-left','btn-open-right',
  'btn-swap','select-mode','chk-ignore-ws','btn-download-left','btn-download-right',
- 'btn-reset','count-add','count-del','count-mod','global-drop-overlay',
+ 'btn-reset','count-add','count-del','count-mod',
+ 'text-left','text-right','btn-edit-left','btn-edit-right',
  'toast','toast-text','diff-position','btn-prev-diff','btn-next-diff',
  'status-msg','overview','spine-svg'
 ].forEach(id => els[id] = document.getElementById(id));
@@ -462,6 +468,7 @@ function loadFileToSide(side, name, text){
   s.lines = text.split(/\r\n|\r|\n/);
   s.dirty = false;
   s.loaded = true;
+  s.editing = false;
   renderPaneHeader(side);
   recomputeDiff();
   updateDownloadButtons();
@@ -470,7 +477,10 @@ function loadFileToSide(side, name, text){
 
 function readFile(file, side){
   const reader = new FileReader();
-  reader.onload = (e) => loadFileToSide(side, file.name, e.target.result);
+  reader.onload = (e) => {
+    if(e.target.result.includes('\u0000')) return showToast(`"${file.name}" is not a text file`);
+    loadFileToSide(side, file.name, e.target.result);
+  };
   reader.onerror = () => showToast('Could not read that file');
   reader.readAsText(file);
 }
@@ -491,94 +501,67 @@ els['dropzone-left'].addEventListener('click', ()=> els['file-input-left'].click
 els['dropzone-right'].addEventListener('click', ()=> els['file-input-right'].click());
 
 /* ---------- Drag & drop ---------- */
-let dragCounter = 0;
-['dragenter','dragover'].forEach(evt=>{
-  window.addEventListener(evt, e=>{
-    e.preventDefault();
-    if(e.dataTransfer && Array.from(e.dataTransfer.types||[]).includes('Files')){
-      els['global-drop-overlay'].classList.add('active');
-    }
-  });
-});
-window.addEventListener('dragleave', e=>{
-  dragCounter--;
-  if(e.clientX <= 0 || e.clientY <= 0 || e.clientX >= window.innerWidth || e.clientY >= window.innerHeight){
-    els['global-drop-overlay'].classList.remove('active');
-  }
-});
-window.addEventListener('drop', e=>{
+const hasFiles = e => Array.from(e.dataTransfer?.types || []).includes('Files');
+function dropSide(e){
+  const el = e.target.nodeType === 1 ? e.target : e.target.parentElement;
+  const pane = el && el.closest('.pane');
+  if(pane) return pane.classList.contains('left') ? 'left' : 'right';
+  return state.left.loaded && !state.right.loaded ? 'right' : 'left';
+}
+function highlight(side){
+  ['left','right'].forEach(x => els['pane-' + x].classList.toggle('drop-target', x === side));
+}
+['dragenter','dragover'].forEach(evt => window.addEventListener(evt, e=>{
+  if(!hasFiles(e)) return;            // dragged text drops natively into the text areas
   e.preventDefault();
-  els['global-drop-overlay'].classList.remove('active');
+  e.dataTransfer.dropEffect = 'copy';
+  highlight(dropSide(e));
+}));
+window.addEventListener('dragleave', e=>{ if(!e.relatedTarget) highlight(null); });
+window.addEventListener('drop', e=>{
+  highlight(null);
+  if(!hasFiles(e)) return;
+  e.preventDefault();
+  const [first, second] = e.dataTransfer.files;
+  if(second){ readFile(first, 'left'); readFile(second, 'right'); }
+  else if(first) readFile(first, dropSide(e));
 });
 
-function setupPaneDrop(paneEl, side){
-  paneEl.addEventListener('dragover', e=>{ e.preventDefault(); paneEl.style.background = 'rgba(91,140,255,0.06)'; });
-  paneEl.addEventListener('dragleave', e=>{ paneEl.style.background = ''; });
-  paneEl.addEventListener('drop', e=>{
-    e.preventDefault();
-    paneEl.style.background = '';
-    els['global-drop-overlay'].classList.remove('active');
-    const file = e.dataTransfer.files && e.dataTransfer.files[0];
-    if(file) readFile(file, side);
-  });
-}
-setupPaneDrop(els['pane-left'], 'left');
-setupPaneDrop(els['pane-right'], 'right');
-
-/* ---------- Paste (Ctrl+V) ---------- */
-function setupPanePaste(paneEl, side){
-  paneEl.addEventListener('paste', e=>{
-    // If a file is in clipboard items, prefer that
-    const items = e.clipboardData && e.clipboardData.items;
-    if(items){
-      for(const item of items){
-        if(item.kind === 'file'){
-          const f = item.getAsFile();
-          if(f){ e.preventDefault(); readFile(f, side); return; }
-        }
-      }
-    }
-    const text = e.clipboardData ? e.clipboardData.getData('text/plain') : '';
-    if(text !== undefined){
-      // only intercept full-pane paste when target isn't an editable code cell
-      const target = e.target;
-      if(!target.closest('.code-cell.editable')){
-        e.preventDefault();
-        const name = state[side].loaded ? state[side].name : `pasted-${side}.txt`;
-        loadFileToSide(side, name, text);
-      }
-    }
-  });
-}
-setupPanePaste(els['pane-left'], 'left');
-setupPanePaste(els['pane-right'], 'right');
-
-// Global paste fallback: if nothing loaded yet and focus isn't in an editable cell
+/* ---------- Paste (Ctrl+V) outside any editable field ---------- */
 document.addEventListener('paste', e=>{
-  if(e.target.closest('.code-cell.editable')) return;
-  if(e.target.closest('.pane')) return; // handled above
-  const items = e.clipboardData && e.clipboardData.items;
-  let handled = false;
-  if(items){
-    for(const item of items){
-      if(item.kind === 'file'){
-        const f = item.getAsFile();
-        if(f){
-          const side = !state.left.loaded ? 'left' : 'right';
-          readFile(f, side);
-          handled = true;
-          break;
-        }
-      }
-    }
-  }
-  if(!handled){
-    const text = e.clipboardData ? e.clipboardData.getData('text/plain') : '';
-    if(text){
-      const side = !state.left.loaded ? 'left' : (!state.right.loaded ? 'right' : 'left');
-      loadFileToSide(side, `pasted-${side}.txt`, text);
-    }
-  }
+  if(e.target.closest && e.target.closest('textarea, input, [contenteditable="true"]')) return;
+  const side = !state.left.loaded ? 'left' : (!state.right.loaded ? 'right' : null);
+  const file = e.clipboardData.files[0];
+  const text = e.clipboardData.getData('text/plain');
+  if(!file && !text) return;
+  e.preventDefault();
+  if(!side) return showToast('Both sides are full. Use "Edit text" or Clear first');
+  if(file) readFile(file, side);
+  else loadFileToSide(side, `pasted-${side}.txt`, text);
+});
+
+/* ---------- Typed text ---------- */
+let typingTimer = null;
+['left','right'].forEach(side=>{
+  els['text-' + side].addEventListener('input', e=>{
+    const s = state[side], value = e.target.value;
+    s.editing = true;
+    s.loaded = value !== '';
+    s.name = s.name || `text-${side}.txt`;
+    s.lang = detectLang(s.name);
+    s.lines = value.split('\n');
+    s.dirty = s.loaded;
+    renderPaneHeader(side);
+    updateDownloadButtons();
+    clearTimeout(typingTimer);
+    typingTimer = setTimeout(recomputeDiff, 250);
+  });
+  els['btn-edit-' + side].addEventListener('click', ()=>{
+    state[side].editing = !state[side].editing;
+    renderPaneHeader(side);
+    if(state[side].editing) els['text-' + side].focus();
+    else recomputeDiff();
+  });
 });
 
 /* ============================================================
@@ -588,6 +571,11 @@ function renderPaneHeader(side){
   const s = state[side];
   const fEl = els['filename-' + side];
   const lEl = els['lang-' + side];
+  els['pane-' + side].classList.toggle('empty', !s.loaded);
+  els['pane-' + side].classList.toggle('editing', !!s.editing);
+  els['btn-edit-' + side].textContent = s.editing ? 'Show diff' : 'Edit text';
+  const value = s.loaded ? s.lines.join('\n') : '';
+  if(els['text-' + side].value !== value) els['text-' + side].value = value;
   if(s.loaded){
     fEl.textContent = s.name + (s.dirty ? '' : '');
     fEl.classList.remove('placeholder');
@@ -737,6 +725,8 @@ function inlineDiff(oldLine, newLine, mode){
    MAIN DIFF COMPUTATION -> build aligned rows for both panes
    ============================================================ */
 function recomputeDiff(){
+  renderPaneHeader('left');
+  renderPaneHeader('right');
   // If either side isn't loaded yet, there's nothing to diff against — show plain
   // content (no diff decoration) on whichever side is loaded, and the dropzone on the other.
   if(!state.left.loaded || !state.right.loaded){
@@ -847,6 +837,7 @@ function onPlainCellEdit(e){
   s.lines[rowIdx] = newText;
   s.dirty = true;
   renderPaneHeader(side);
+  updateStats();
 }
 
 /* ============================================================
@@ -1264,9 +1255,9 @@ function downloadSide(side){
   if(s.dirty){
     const dotIdx = filename.lastIndexOf('.');
     if(dotIdx > 0){
-      filename = filename.slice(0,dotIdx) + '*' + filename.slice(dotIdx);
+      filename = filename.slice(0,dotIdx) + '-edited' + filename.slice(dotIdx);
     } else {
-      filename = filename + '*';
+      filename = filename + '-edited';
     }
   }
   a.href = url;
